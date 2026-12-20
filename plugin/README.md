@@ -4,17 +4,23 @@ Follow a live conversation using the context, skills, and tools your agent alrea
 
 ## Choose your desktop app
 
-Parrot Scribe 1.0.2 connects ChatGPT, Claude, and Cursor from **Settings > AI Apps**. Open the selected desktop AI app first and leave it running, then choose **Connect** on its row. This catalog does not install those rows.
+Stable Parrot Scribe 1.0.8 connects ChatGPT, Claude, and Grok Build (formerly Cursor, and still labeled Cursor in 1.0.8) from **Settings > AI Apps**. Open the selected desktop AI app first and leave it running, then choose **Connect** on its row. This catalog does not install those rows.
 
-Connect approves the AI app's current running session. After that app restarts, choose **Manage… > Connect** on its row to approve the new session. This reuses its existing credential and profile. Reopening the AI app alone does not renew approval.
+Connect approves that desktop app on this Mac. It stays connected while you use it, including after ChatGPT, Claude, or Grok Build restarts. Choose **Manage… > Connect** again after **Disconnect**, or after 90 days without use.
 
 | Desktop app | Connection and instructions |
 | --- | --- |
 | ChatGPT | The app opens a local plugin with the connection and the listening skill. Start a new local task and select **listening**. |
 | Claude | The app installs a local extension, then **Add listening skill…** opens Claude. Claude can still show its red unreviewed-extension warning. |
-| Cursor | The app installs `~/.cursor/plugins/local/parrot` and opens Cursor's connection handoff. It does not add the older Cursor commands. Start a new chat. |
+| Grok Build | The app installs `~/.cursor/plugins/local/parrot` and opens Grok Build's connection handoff. It does not add the older Cursor commands. Start a new chat. |
 
 The catalog is a custom marketplace for Claude Code and the Codex CLI, not a listing in each provider's public directory. Local connections do not make your Mac available to a web or mobile client.
+
+### Public 1.1.0 beta
+
+Beta.1 lists **Codex**, **Claude** and **Cursor** (now Grok Build) under **Settings > AI Apps**. After upgrading from 1.0.x, reconnect each app there; the beta issues new credentials. Command-line hosts use a separate token from **Advanced**, supplied through `PARROTSCRIBE_MCP_TOKEN`. The package retains the `parrotscribe-mcp-shim` compatibility path used by this catalog.
+
+Beta access is **Simple** or **Trusted**. Simple refuses session deletion and speaker removal/forgetting. Trusted permits them without another Parrot Scribe prompt; granting it asks for confirmation. Grok Build currently needs **Reload** in its MCP settings after Parrot Scribe restarts. The beta live journal holds 1,024 confirmed sentences; the stable 100-entry ring described below remains the stable contract. See the [beta setup guide](https://parrotscribe.com/docs/integrations/listen-install#110-beta).
 
 ## Install in Claude Code
 
@@ -25,7 +31,7 @@ Install from the [plugin marketplace](https://github.com/3jct-com/parrotscribe-p
 /plugin install parrot@parrotscribe-plugins
 ```
 
-Plugin 0.4.0 bundles the connection to `/Applications/Parrot Scribe.app/Contents/MacOS/parrotscribe-mcp-shim`. Install the app at that path, keep it running, and turn on **Allow AI apps** in **Settings > AI Apps**. MCP access requires Parrot Scribe Pro. Create this client's token under **Advanced**. Update older plugin installations to 0.4.0 to add this bundled connection.
+Plugin 0.4.0 bundles the connection to `/Applications/Parrot Scribe.app/Contents/MacOS/parrotscribe-mcp-shim`. Install the app at that path and keep it running. On stable 1.0.x, turn on **Allow AI apps** in **Settings > AI Apps**. MCP access requires Parrot Scribe Pro. Create this client's token under **Advanced**. Update older plugin installations to 0.4.0 to add this bundled connection.
 
 Create a token for this Claude Code client in Parrot Scribe, then enter it in the plugin's **Parrot Scribe client token** prompt. Claude Code's [sensitive plugin configuration](https://code.claude.com/docs/en/plugins-reference#user-configuration) stores it in the platform credential store and passes it to the shim as `PARROTSCRIBE_MCP_TOKEN`. The package contains only the reference, never your token. Use a current Claude Code version with `userConfig` support.
 

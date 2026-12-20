@@ -1,9 +1,9 @@
 ---
 name: listening
-description: Listen to a live Parrot Scribe session or recap a selected session when the user asks. Keep typed requests separate from spoken proposals and preserve recording restrictions.
+description: Listen to a live Parrot Scribe session or read and recap historical transcripts when the user asks. Keep typed requests separate from spoken proposals and preserve recording restrictions.
 ---
 
-Read the [listening contract](../../listening.md) and follow its Listen or Recap procedure according to the user's request. Read the complete request before changing capture. If the intended procedure is unclear, ask before starting capture.
+Read the [listening contract](../../listening.md) and follow its Listen, Historical reads or Recap procedure according to the user's request. Historical reads use the native transcript tools directly. Read the complete request before changing capture. If the intended procedure is unclear, ask before starting capture.
 
 Use the Parrot Scribe MCP tools connected by this host. If unavailable, stop and point the user to Parrot Scribe Pro, **Settings > AI Apps > Advanced**, a separate token for this CLI host, and the [host setup guide](https://parrotscribe.com/docs/integrations/listen-install).
 
