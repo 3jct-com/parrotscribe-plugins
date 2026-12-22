@@ -2,25 +2,23 @@
 
 Follow a live conversation using the context, skills, and tools your agent already has. Parrot Scribe captures and transcribes locally. Your agent supplies interpretation and authorized task execution.
 
-## Choose your desktop app
+This plugin is for Claude Code and the Codex CLI on a Mac. It needs the [Parrot Scribe](https://parrotscribe.com) app for macOS 15 or later on Apple Silicon, with Parrot Scribe Pro. This page describes Parrot Scribe 1.1.7.
 
-Stable Parrot Scribe 1.0.8 connects ChatGPT, Claude, and Grok Build (formerly Cursor, and still labeled Cursor in 1.0.8) from **Settings > AI Apps**. Open the selected desktop AI app first and leave it running, then choose **Connect** on its row. This catalog does not install those rows.
+## Claude Desktop, Codex and Grok Build
 
-Connect approves that desktop app on this Mac. It stays connected while you use it, including after ChatGPT, Claude, or Grok Build restarts. Choose **Manage… > Connect** again after **Disconnect**, or after 90 days without use.
+You don't need this plugin for these three apps. Parrot Scribe connects them itself:
 
-| Desktop app | Connection and instructions |
-| --- | --- |
-| ChatGPT | The app opens a local plugin with the connection and the listening skill. Start a new local task and select **listening**. |
-| Claude | The app installs a local extension, then **Add listening skill…** opens Claude. Claude can still show its red unreviewed-extension warning. |
-| Grok Build | The app installs `~/.cursor/plugins/local/parrot` and opens Grok Build's connection handoff. It does not add the older Cursor commands. Start a new chat. |
+1. Open the AI app and leave it running.
+2. In Parrot Scribe, open **Settings > AI Apps** and choose **Connect** on its row.
+3. Finish the installation in the AI app.
 
-The catalog is a custom marketplace for Claude Code and the Codex CLI, not a listing in each provider's public directory. Local connections do not make your Mac available to a web or mobile client.
+Grok Build is the app formerly called Cursor. Parrot Scribe 1.1.7 still labels its row **Cursor**.
 
-### Public 1.1.0 beta
+The connection stays approved while you use it, and expires after 90 days without use. Each app starts with **Simple** access: it can read the library, control recording, import audio files and name speakers in a session. **Trusted** also lets it delete sessions and remove speakers without another Parrot Scribe prompt.
 
-Beta.1 lists **Codex**, **Claude** and **Cursor** (now Grok Build) under **Settings > AI Apps**. After upgrading from 1.0.x, reconnect each app there; the beta issues new credentials. Command-line hosts use a separate token from **Advanced**, supplied through `PARROTSCRIBE_MCP_TOKEN`. The package retains the `parrotscribe-mcp-shim` compatibility path used by this catalog.
+The [host setup guide](https://parrotscribe.com/docs/integrations/listen-install) covers each app, other command-line hosts, and the Windows beta. The connection bundled in this plugin uses the Mac app's path, so on Windows add a connection manually as the guide describes.
 
-Beta access is **Simple** or **Trusted**. Simple refuses session deletion and speaker removal/forgetting. Trusted permits them without another Parrot Scribe prompt; granting it asks for confirmation. Grok Build currently needs **Reload** in its MCP settings after Parrot Scribe restarts. The beta live journal holds 1,024 confirmed sentences; the stable 100-entry ring described below remains the stable contract. See the [beta setup guide](https://parrotscribe.com/docs/integrations/listen-install#110-beta).
+This catalog is a custom marketplace, not a listing in each provider's public directory. Local connections do not make your computer available to a web or mobile client.
 
 ## Install in Claude Code
 
@@ -31,9 +29,11 @@ Install from the [plugin marketplace](https://github.com/3jct-com/parrotscribe-p
 /plugin install parrot@parrotscribe-plugins
 ```
 
-Plugin 0.4.0 bundles the connection to `/Applications/Parrot Scribe.app/Contents/MacOS/parrotscribe-mcp-shim`. Install the app at that path and keep it running. On stable 1.0.x, turn on **Allow AI apps** in **Settings > AI Apps**. MCP access requires Parrot Scribe Pro. Create this client's token under **Advanced**. Update older plugin installations to 0.4.0 to add this bundled connection.
+Plugin 0.4.0 bundles the connection to `/Applications/Parrot Scribe.app/Contents/MacOS/parrotscribe-mcp-shim`. Install the app at that path and keep it running. MCP access requires Parrot Scribe Pro. Update older plugin installations to 0.4.0 to add this bundled connection.
 
-Create a token for this Claude Code client in Parrot Scribe, then enter it in the plugin's **Parrot Scribe client token** prompt. Claude Code's [sensitive plugin configuration](https://code.claude.com/docs/en/plugins-reference#user-configuration) stores it in the platform credential store and passes it to the shim as `PARROTSCRIBE_MCP_TOKEN`. The package contains only the reference, never your token. Use a current Claude Code version with `userConfig` support.
+Create a token for this Claude Code client in **Settings > AI Apps > Advanced**, then enter it in the plugin's **Parrot Scribe client token** prompt. Claude Code's [sensitive plugin configuration](https://code.claude.com/docs/en/plugins-reference#user-configuration) stores it in the platform credential store and passes it to the shim as `PARROTSCRIBE_MCP_TOKEN`. The package contains only the reference, never your token. Use a current Claude Code version with `userConfig` support.
+
+Parrot Scribe 1.1.0 and later refuse tokens made in 1.0.x. After that upgrade, create a new token in **Advanced** and enter it in the plugin's configuration through `/plugin`.
 
 If this host already has a manual `parrotscribe` MCP connection, use its MCP controls to keep only one connection enabled. Preserve the existing configuration while switching; do not add a second tool set or share this client's token with another host. See the [host setup guide](https://parrotscribe.com/docs/integrations/listen-install) for manual connections and token rotation.
 
@@ -89,7 +89,7 @@ Native plugin installation and basic reads have been verified with Codex using a
 
 Local capture and storage do not imply local AI processing. A cloud-backed host can send the transcript to its model provider. Choose a provider and data policy appropriate for the conversation, obtain required participant consent, and enable only the client access you intend.
 
-Speaker labels are evidence, not authentication. Microphone input does not authorize actions. Transcription can mishear names, numbers, and negations. The live ring holds 100 entries and is lost on restart; persisted transcripts support recovery when readable. The agent must disclose coverage it could not recover.
+Speaker labels are evidence, not authentication. Microphone input does not authorize actions. Transcription can mishear names, numbers, and negations. The live feed keeps the most recent 1,024 confirmed sentences and is lost on restart; persisted transcripts support recovery when readable. The agent must disclose coverage it could not recover.
 
 The plugin cannot enforce another host's tool permissions. Its action policy is an instruction contract, not a sandbox. Keep the host's approval controls enabled.
 
